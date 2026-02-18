@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'students.apps.StudentsConfig',
-    'course.apps.CourseConfig',
+    'course.apps.CourseConfig',\n    'attendance.apps.AttendanceConfig',\n    'exams.apps.ExamsConfig',\n    'notices.apps.NoticesConfig',
     'debug_toolbar',
     'teachers.apps.TeachersConfig',
     'django.contrib.humanize'
