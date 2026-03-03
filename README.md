@@ -1,124 +1,56 @@
 # School Management System
 
-**Author:** Bhaskar Kafle
-**Email:** [kaphlebhaskar012345@gmail.com](mailto:kaphlebhaskar012345@gmail.com)
+A Django-based school administration platform built around the Django admin:
+students, courses, teachers, fees — plus attendance, examinations with
+SEE-style grading, and notices for the school community.
 
-A comprehensive **School Management System** built with **Django Admin** to efficiently manage students, fees, teachers, and other school-related records. This system leverages Django’s built-in administration interface to simplify day-to-day operations for educational institutions.
+## Modules
 
-[Django Admin Documentation](https://www.google.com/search?client=opera&q=django+admin&sourceid=opera&ie=UTF-8&oe=UTF-8)
+- **Students, Courses, Teachers** — core records managed in the Django admin
+  with fee summaries and role-based signup/login
+- **Attendance** — daily homeroom sessions per classroom with present/absent/
+  late/excused states, a monthly register view, and per-session counts
+- **Examinations** — terminal exams tied to the Bikram Sambat academic year,
+  marks entry per course, and letter grading on the SEE band table
+  (A+ 4.0 down to E) with GPA and pass computation
+- **Notices** — audience-targeted announcements with publish and expiry times
+- **Demo seeding** — `python manage.py seed_demo --classroom 5 --month 5`
+  fills one month of attendance (Saturday holidays respected), an exam and
+  notices
 
----
+## Grading bands
 
-## Features
+| Percent | Grade | Grade point | Descriptor |
+|---------|-------|-------------|------------|
+| 90-100  | A+    | 4.0         | Outstanding |
+| 80-89   | A     | 3.6         | Excellent |
+| 70-79   | B+    | 3.2         | Very Good |
+| 60-69   | B     | 2.8         | Good |
+| 50-59   | C+    | 2.4         | Satisfactory |
+| 40-49   | C     | 2.0         | Sufficient |
+| 35-39   | D     | 1.6         | Insufficient |
+| 0-34    | E     | 0.0         | Needs Improvement |
 
-* Manage student records directly from the admin panel.
-* Record and track fee submissions.
-* Maintain teacher profiles and salary records.
-* Link students to multiple courses.
-* Search records using multiple fields.
-* Export data in CSV format.
-* Optimized queries for faster performance.
-* Future enhancement: visual graphs comparing teacher salaries vs. student fees collected.
-
----
-
-## Getting Started
-
-### Prerequisites
-
-* Python 3.x
-* pip
-* virtualenv (recommended)
-* Docker & Docker Compose (optional for containerized deployment)
-
----
-
-### Local Development
-
-1. **Create and activate a virtual environment:**
+## Running
 
 ```bash
-virtualenv venv
-source venv/bin/activate
-```
-
-2. **Clone the repository:**
-
-```bash
-git clone https://github.com/Vaskoor/school_management_system_django .
-```
-
-3. **Navigate to the project directory and install dependencies:**
-
-```bash
-cd school_management_system_django/schoolmanagemntsystem
 pip install -r requirements.txt
-```
-
-4. **Apply database migrations and create a superuser:**
-
-```bash
-python manage.py makemigrations
 python manage.py migrate
 python manage.py createsuperuser
-```
-
-5. **Run the development server:**
-
-```bash
 python manage.py runserver
 ```
 
-Visit `http://localhost:8000` to access the application.
-
-> Optionally, you can use **Foreman** with **Gunicorn**:
+## Tests
 
 ```bash
-foreman start
+python manage.py test attendance exams
 ```
 
----
+## Deployment
 
-### Using Docker
-
-1. **Build the Docker container:**
-
-```bash
-docker-compose build
-```
-
-2. **Create a superuser inside the container:**
-
-```bash
-docker-compose run web python manage.py createsuperuser
-```
-
-3. **Start the container:**
-
-```bash
-docker-compose up
-```
-
-The application will be available at `http://127.0.0.1:8000`.
-
----
-
-## To-Do
-
-* [x] Manage student records in admin
-* [x] Submit and track fees
-* [x] Show last submitted fee per student
-* [x] Link students to courses
-* [x] Search records by multiple fields
-* [x] Optimize query performance
-* [x] Manage teacher records and salaries
-* [x] Export admin data in CSV format
-* [ ] Visualize teacher salaries vs. student fees collected
-
----
+A `Dockerfile` and `docker-compose.yml` are included; the compose file mounts
+a named volume for the SQLite database and exposes port 8000.
 
 ## License
 
-This project is licensed under [GLWTPL](LICENSE).
-
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind are welcome!
+MIT — see [LICENSE](LICENSE).
