@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-04-02
+
+- fix: notices is_live respects expiry
+
 ## 2026-03-24
 
 - chore: seed_demo respects Saturday holidays
