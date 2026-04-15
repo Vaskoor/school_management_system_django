@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-04-15
+
+- feat: attendance register adds late and excused statuses to counts
+
 ## 2026-04-08
 
 - test: GPA aggregation across subjects
