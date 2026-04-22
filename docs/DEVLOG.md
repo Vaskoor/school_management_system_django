@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-04-22
+
+- chore: seed command links exam results to the first course safely
+
 ## 2026-04-15
 
 - feat: attendance register adds late and excused statuses to counts
