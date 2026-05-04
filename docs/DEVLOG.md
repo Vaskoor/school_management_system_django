@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-05-04
+
+- docs: operations notes for term-end exam processing
+
 ## 2026-04-22
 
 - chore: seed command links exam results to the first course safely
