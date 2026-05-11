@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-05-11
+
+- fix: attendance sessions unique per classroom per day
+
 ## 2026-05-04
 
 - docs: operations notes for term-end exam processing
