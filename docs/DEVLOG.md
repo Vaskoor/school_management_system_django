@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-05-19
+
+- chore: CI pin for Python 3.11
+
 ## 2026-05-11
 
 - fix: attendance sessions unique per classroom per day
