@@ -1,5 +1,9 @@
 # Development Log
 
+## 2026-05-28
+
+- docs: README deployment and test sections finalized
+
 ## 2026-05-19
 
 - chore: CI pin for Python 3.11
